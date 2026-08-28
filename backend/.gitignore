@@ -9,3 +9,6 @@ __pycache__/
 
 # Carpeta temporal de subidas (si la usas)
 uploads/
+
+# Variables de entorno (API keys)
+.env

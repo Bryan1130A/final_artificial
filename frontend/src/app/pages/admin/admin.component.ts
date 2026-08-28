@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { CatalogService, Product } from '../../core/catalog.service';
 import { AppRole, AuthService } from '../../core/auth.service';
 import { SupabaseService } from '../../core/supabase.service';
+import { productImageFor } from '../../core/product-images';
 
 interface UserRow {
   id: string;
@@ -27,6 +28,10 @@ export class AdminComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadUsers();
+  }
+
+  productImage(category: string): string | null {
+    return productImageFor(category);
   }
 
   get totalProducts(): number {

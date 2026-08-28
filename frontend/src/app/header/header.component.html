@@ -1,6 +1,6 @@
 <header class="site-header">
   <a routerLink="/" class="brand" (click)="closeMenu()">
-    <span class="brand-icon">🔷</span>
+    <span class="brand-icon">◆</span>
     <span class="brand-name">Prisma <strong>Market</strong></span>
   </a>
 
@@ -35,7 +35,11 @@
     </ng-template>
 
     <button type="button" class="chat-toggle-btn" (click)="chatUi.toggle()" aria-label="Abrir asistente virtual" title="Asistente virtual">
-      <span class="chat-toggle-icon">🤖</span>
+      <span class="chat-toggle-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true">
+          <path d="M12 2c.4 3.6 1.2 6 2.6 7.4C16 10.8 18.4 11.6 22 12c-3.6.4-6 1.2-7.4 2.6C13.2 16 12.4 18.4 12 22c-.4-3.6-1.2-6-2.6-7.4C8 13.2 5.6 12.4 2 12c3.6-.4 6-1.2 7.4-2.6C10.8 8 11.6 5.6 12 2Z"/>
+        </svg>
+      </span>
       <span class="chat-toggle-ring" *ngIf="!chatUi.isOpen()"></span>
     </button>
   </div>

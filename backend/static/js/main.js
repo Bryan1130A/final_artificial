@@ -97,7 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const avatar = document.createElement('div');
         avatar.className = 'avatar';
-        avatar.textContent = sender === 'user' ? '🧑' : '🤖';
+        avatar.innerHTML = sender === 'user'
+            ? '🧑'
+            : '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M12 2c.4 3.6 1.2 6 2.6 7.4C16 10.8 18.4 11.6 22 12c-3.6.4-6 1.2-7.4 2.6C13.2 16 12.4 18.4 12 22c-.4-3.6-1.2-6-2.6-7.4C8 13.2 5.6 12.4 2 12c3.6-.4 6-1.2 7.4-2.6C10.8 8 11.6 5.6 12 2Z"/></svg>';
 
         const bubble = document.createElement('div');
         bubble.className = `bubble ${sender === 'user' ? 'user-bubble' : 'bot-bubble'}`;

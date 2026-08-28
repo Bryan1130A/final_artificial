@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CatalogService, Product } from '../../core/catalog.service';
 import { ChatUiService } from '../../core/chat-ui.service';
+import { productImageFor } from '../../core/product-images';
+import { ProductCardComponent } from '../../shared/product-card/product-card.component';
 
 interface StatCard {
   label: string;
@@ -14,12 +16,14 @@ interface StatCard {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ProductCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
-  featured: Product[] = [];
+  get featured(): Product[] {
+    return this.catalog.products().slice(0, 12);
+  }
 
   stats: StatCard[] = [
     { label: 'Categorías del catálogo', target: 101, suffix: '', value: 0 },
@@ -29,8 +33,13 @@ export class HomeComponent implements OnInit {
 
   constructor(private catalog: CatalogService, public chatUi: ChatUiService) {}
 
+  get mockupThumbs(): string[] {
+    return ['headphone', 'watch', 'camera']
+      .map(category => productImageFor(category))
+      .filter((url): url is string => !!url);
+  }
+
   ngOnInit(): void {
-    this.featured = this.catalog.products().slice(0, 8);
     this.animateStats();
   }
 

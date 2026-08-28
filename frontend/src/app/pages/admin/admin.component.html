@@ -40,7 +40,10 @@
       </thead>
       <tbody>
         <tr *ngFor="let product of catalog.products(); trackBy: trackById" [class.low-stock]="product.stock < 5">
-          <td class="icon-cell">{{ product.icon }}</td>
+          <td class="icon-cell">
+            <img *ngIf="productImage(product.category) as imgUrl; else adminIconFallback" [src]="imgUrl" [alt]="product.name" class="icon-thumb" />
+            <ng-template #adminIconFallback>{{ product.icon }}</ng-template>
+          </td>
           <td>{{ product.name }}</td>
           <td>
             <input

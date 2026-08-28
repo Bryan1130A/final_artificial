@@ -8,7 +8,7 @@
   flex-direction: row;
   height: 100%;
   width: 100%;
-  background: #0f1220;
+  background: var(--bg);
   overflow: hidden;
 }
 
@@ -17,8 +17,8 @@
 .sidebar {
   width: 260px;
   min-width: 260px;
-  background: #12162a;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   padding: 1rem;
@@ -32,8 +32,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  background: linear-gradient(135deg, #6d5bff, #ff5ba6);
-  color: #fff;
+  background: var(--gradient-gold);
+  color: #1c1506;
   border: none;
   padding: 0.7rem 1rem;
   border-radius: 10px;
@@ -67,7 +67,7 @@
   width: 6px;
 }
 .conversation-list::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(212, 175, 55, 0.2);
   border-radius: 4px;
 }
 
@@ -78,20 +78,20 @@
   padding: 0.6rem 0.7rem;
   border-radius: 10px;
   cursor: pointer;
-  color: #b7bad6;
+  color: var(--ink-soft);
   transition: background 0.15s ease, color 0.15s ease;
   animation: slideIn 0.2s ease-out;
 }
 
 .conversation-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: var(--surface-hover);
+  color: var(--ink);
 }
 
 .conversation-item.active {
-  background: rgba(109, 91, 255, 0.18);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(109, 91, 255, 0.4);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4);
 }
 
 .conv-icon {
@@ -110,7 +110,7 @@
 .delete-conv-btn {
   background: transparent;
   border: none;
-  color: #8a8db0;
+  color: #8a8879;
   font-size: 0.8rem;
   cursor: pointer;
   opacity: 0;
@@ -124,7 +124,7 @@
 }
 
 .delete-conv-btn:hover {
-  color: #ff5b6a;
+  color: var(--rose);
   transform: scale(1.15);
 }
 
@@ -149,17 +149,18 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, #6d5bff 0%, #ff5ba6 100%);
-  color: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, #1a1c14 0%, #2a230f 100%);
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--ink);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
   z-index: 2;
 }
 
 .hamburger-btn {
   display: none;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(212, 175, 55, 0.14);
   border: none;
-  color: #fff;
+  color: var(--gold-soft);
   width: 36px;
   height: 36px;
   border-radius: 8px;
@@ -170,13 +171,14 @@
 }
 
 .bot-avatar {
-  font-size: 1.8rem;
   width: 46px;
   height: 46px;
+  min-width: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--gradient-gold);
+  color: #1c1506;
   border-radius: 50%;
   animation: float 3s ease-in-out infinite;
 }
@@ -188,8 +190,9 @@
 
 .header-text h1 {
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .status {
@@ -197,15 +200,15 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.78rem;
-  opacity: 0.9;
+  color: var(--ink-muted);
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #38ff9c;
-  box-shadow: 0 0 8px #38ff9c;
+  background: var(--emerald-light);
+  box-shadow: 0 0 8px var(--emerald-light);
   animation: pulse 1.6s ease-in-out infinite;
 }
 
@@ -224,9 +227,9 @@
   flex-direction: column;
   gap: 0.9rem;
   background:
-    radial-gradient(circle at 20% 20%, rgba(109, 91, 255, 0.08), transparent 40%),
-    radial-gradient(circle at 80% 60%, rgba(255, 91, 166, 0.08), transparent 40%),
-    #0f1220;
+    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(31, 122, 99, 0.08), transparent 40%),
+    var(--bg);
   scroll-behavior: smooth;
 }
 
@@ -234,7 +237,7 @@
   width: 8px;
 }
 .chat-window::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(212, 175, 55, 0.18);
   border-radius: 4px;
 }
 
@@ -260,7 +263,7 @@
   width: min(70vw, 460px);
   height: min(70vw, 460px);
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(109, 91, 255, 0.35), rgba(255, 91, 166, 0.18) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28), rgba(31, 122, 99, 0.16) 45%, transparent 72%);
   filter: blur(10px);
   z-index: -1;
   animation: glowPulse 6s ease-in-out infinite;
@@ -275,16 +278,17 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 500;
-  color: #9fa2c9;
+  color: var(--ink-muted);
   letter-spacing: 0.02em;
   animation: fadeSlideUp 0.5s ease-out both;
 }
 
 .empty-greeting {
   margin: 0 0 1.8rem;
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
-  font-weight: 600;
-  background: linear-gradient(135deg, #cfd0ff 0%, #ffb3d9 50%, #b6c6ff 100%);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  background: var(--gradient-text);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -316,10 +320,10 @@
   align-items: center;
   gap: 0.4rem;
   padding: 1.1rem 0.8rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  color: #eaeaf5;
+  color: var(--ink);
   font-family: inherit;
   cursor: pointer;
   backdrop-filter: blur(6px);
@@ -335,9 +339,9 @@
 
 .suggestion-card:hover {
   transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(109, 91, 255, 0.5);
-  box-shadow: 0 10px 30px rgba(109, 91, 255, 0.2);
+  background: rgba(212, 175, 55, 0.07);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.18);
 }
 
 .suggestion-card:active {
@@ -352,7 +356,7 @@
 .suggestion-card.disabled:hover {
   transform: none;
   box-shadow: none;
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border);
 }
 
 .suggestion-icon {
@@ -367,7 +371,7 @@
 
 .suggestion-desc {
   font-size: 0.74rem;
-  color: #9fa2c9;
+  color: var(--ink-muted);
   line-height: 1.3;
 }
 
@@ -396,7 +400,8 @@
   height: 32px;
   min-width: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-hover);
+  color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -419,21 +424,22 @@
 }
 
 .bot-bubble {
-  background: #1c2036;
-  color: #eaeaf5;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--ink);
   border-bottom-left-radius: 4px;
 }
 
 .user-bubble {
-  background: linear-gradient(135deg, #6d5bff, #ff5ba6);
-  color: #fff;
+  background: var(--gradient-gold);
+  color: #1c1506;
   border-bottom-right-radius: 4px;
 }
 
 .timestamp {
   display: block;
   font-size: 0.65rem;
-  opacity: 0.6;
+  opacity: 0.65;
   margin-top: 0.3rem;
   text-align: right;
 }
@@ -458,7 +464,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #b6b6d6;
+  background: var(--gold-soft);
   animation: bounce 1.2s infinite ease-in-out;
 }
 
@@ -490,14 +496,14 @@
   height: 72px;
   object-fit: cover;
   border-radius: 10px;
-  border: 2px solid #6d5bff;
+  border: 2px solid var(--gold);
 }
 
 .remove-image-btn {
   position: absolute;
   top: 2px;
   right: -6px;
-  background: #ff5ba6;
+  background: var(--rose);
   color: #fff;
   border: none;
   border-radius: 50%;
@@ -522,8 +528,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.9rem 1.5rem;
-  background: #161a2c;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
 }
 
 .hidden-file-input {
@@ -546,18 +552,18 @@
 }
 
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-hover);
   transform: scale(1.08);
 }
 
 .mic-btn.listening {
-  background: rgba(255, 91, 106, 0.15);
+  background: var(--rose-soft);
   animation: micPulse 1s infinite ease-in-out;
 }
 
 @keyframes micPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 91, 106, 0.5); }
-  50% { box-shadow: 0 0 0 8px rgba(255, 91, 106, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 99, 122, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(224, 99, 122, 0); }
 }
 
 .icon-btn:disabled {
@@ -567,32 +573,34 @@
 
 .text-input {
   flex: 1;
-  border: none;
+  border: 1px solid var(--border);
   outline: none;
-  background: #0f1220;
-  color: #f0f0f7;
+  background: var(--bg);
+  color: var(--ink);
   padding: 0.7rem 1rem;
   border-radius: 24px;
   font-size: 0.95rem;
   font-family: inherit;
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .text-input::placeholder {
-  color: #6b6f8a;
+  color: var(--ink-muted);
 }
 
 .text-input:focus {
-  box-shadow: 0 0 0 2px #6d5bff;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
 }
 
 .listening-input {
-  box-shadow: 0 0 0 2px #ff5b6a;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 2px rgba(224, 99, 122, 0.3);
 }
 
 .send-btn {
-  background: linear-gradient(135deg, #6d5bff, #ff5ba6);
-  color: #fff;
+  background: var(--gradient-gold);
+  color: #1c1506;
   border: none;
   width: 42px;
   height: 42px;
